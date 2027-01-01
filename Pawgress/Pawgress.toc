@@ -1,0 +1,22 @@
+## Interface: 16001
+## Title: Pawgress
+## Author: Mykle
+## Notes: Twelve little companions that level up as you travel, jump, explore, fish, gather, loot, craft and quest.
+## Category: Companions
+## Category-deDE: Begleiter
+## Version: 0.43.1
+## IconTexture: Interface\AddOns\Pawgress\Paw
+## SavedVariables: PawgressDB
+
+Core.lua
+Skills.lua
+Treats.lua
+Reactions.lua
+Tracker.lua
+Activities.lua
+Tree.lua
+Info.lua
+Diary.lua
+Milestones.lua
+Options.lua
+UI.lua

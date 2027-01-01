@@ -1,0 +1,6 @@
+{
+  "name": "pawgress-tests",
+  "private": true,
+  "scripts": { "test": "node tests/all.js" },
+  "devDependencies": { "fengari": "^0.1.5" }
+}
