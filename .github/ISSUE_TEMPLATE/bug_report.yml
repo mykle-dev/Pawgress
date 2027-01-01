@@ -1,0 +1,57 @@
+name: Report a bug
+description: Something in Pawgress doesn't work as it should
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for helping! Only the fields with a star are needed. Please write in English or German.
+  - type: textarea
+    id: what
+    attributes:
+      label: What went wrong?
+      description: What did you do, what happened, and what did you expect? You can drop screenshots in here.
+      placeholder: I looted a wolf with /paw open. I expected a roll for the Rat, but nothing happened.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version of Pawgress
+      description: You find it in the addon list of the game.
+      placeholder: 0.43.1
+    validations:
+      required: true
+  - type: dropdown
+    id: language
+    attributes:
+      label: Language of your game
+      options:
+        - English
+        - German
+        - French
+        - Spanish
+        - Italian
+        - Portuguese
+        - Russian
+        - Korean
+        - Chinese
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: error
+    attributes:
+      label: Error message
+      description: If there was one, paste it here. Type `/console scriptErrors 1` in the chat to make the game show them.
+      render: text
+  - type: dropdown
+    id: others
+    attributes:
+      label: Does it also happen with all other addons turned off?
+      options:
+        - I haven't tried
+        - "Yes, it still happens"
+        - "No, only together with other addons"
+      default: 0
+    validations:
+      required: true

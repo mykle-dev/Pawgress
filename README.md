@@ -72,15 +72,9 @@ Click the paw at the minimap or type `/paw` to meet your pets. All characters on
 
 ## Found a bug?
 
-Please [open an issue](https://github.com/mykle-dev/Pawgress/issues/new) and tell me:
+Please [fill in the bug report form](https://github.com/mykle-dev/Pawgress/issues/new/choose). It asks for the version, the language of your game and the error message, if there is one. You need a free GitHub account.
 
-- what you did, what happened and what you expected
-- the version of Pawgress, from the addon list in the game
-- the language of your game
-- the error message, if there is one. Type `/console scriptErrors 1` to make the game show them.
-- whether it still happens with all other addons turned off
-
-A screenshot often helps. Ideas are welcome there too.
+Type `/console scriptErrors 1` in the game to make it show error messages. Ideas are welcome too, and have their own form.
 
 **Good to know**
 

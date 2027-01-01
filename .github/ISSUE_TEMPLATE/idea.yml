@@ -1,0 +1,10 @@
+name: Share an idea
+description: A new pet, a feature or something that could be nicer
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What is your idea?
+    validations:
+      required: true
