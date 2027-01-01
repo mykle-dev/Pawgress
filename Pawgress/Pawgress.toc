@@ -5,6 +5,7 @@
 ## Category: Companions
 ## Category-deDE: Begleiter
 ## Version: 0.43.1
+## X-License: MIT
 ## IconTexture: Interface\AddOns\Pawgress\Paw
 ## SavedVariables: PawgressDB
 

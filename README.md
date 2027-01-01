@@ -100,4 +100,4 @@ npm test
 
 ---
 
-Made by Mykle. Inspired by the pets in Idle Obelisk Miner. Pawgress is a fan project and is not affiliated with or endorsed by Blizzard Entertainment.
+Made by Mykle and free to use under the [MIT License](LICENSE). Inspired by the pets in Idle Obelisk Miner. Pawgress is a fan project and is not affiliated with or endorsed by Blizzard Entertainment.
