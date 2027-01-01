@@ -1,0 +1,16 @@
+package-as: Pawgress
+
+# The addon sits in a subfolder of the repository; only that folder is packed.
+move-folders:
+    Pawgress/Pawgress: Pawgress
+
+ignore:
+    - tests
+    - docs
+    - README.md
+    - CHANGELOG.md
+    - package.json
+
+manual-changelog:
+    filename: CHANGELOG.md
+    markup-type: markdown

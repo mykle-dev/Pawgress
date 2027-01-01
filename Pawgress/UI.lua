@@ -182,7 +182,7 @@ end
 -- Zooms and moves the pet so that it fits its frame.
 local function applyView(m)
     local view = ns.ViewOf(m.key)
-    if m.SetCamDistanceScale then m:SetCamDistanceScale(view[1]) end
+    if m.SetCamDistanceScale then m:SetCamDistanceScale(view[1] * (m.far or 1)) end
     if m.SetPosition then m:SetPosition(0, view[3], view[2]) end
 end
 
@@ -956,6 +956,7 @@ local function createToast()
     t.glow = createGlow(stage, 120)
     t.glow:SetPoint("CENTER")
     t.model = createModel(stage, 48)
+    t.model.far = 1.3 -- the pet runs in a small square: keep its nose and tail inside
     t.model:SetAllPoints()
     t.picture = stage:CreateTexture(nil, "ARTWORK")
     t.picture:SetSize(52, 52)

@@ -92,7 +92,7 @@ local WELCOME = {
     { "Interface\\Icons\\INV_Misc_Book_09", "Teach them skills",
       "Every second level gives a skill point. Click a pet in the overview to open its skill tree." },
     { "Interface\\AddOns\\Pawgress\\Paw", "Find them any time",
-      "Click the paw at the minimap, right-click your companion or type |cffffd100/paw|r." },
+      "Type |cffffd100/paw|r, click the paw at the minimap or right-click your companion." },
 }
 local WELCOME_W, WELCOME_ROW = 440, 64
 local welcome
@@ -127,7 +127,7 @@ local function createWelcome()
         t:SetSpacing(2)
         t:SetText(words)
     end
-    text("GameFontNormal", 72, -37, WELCOME_W - 90, "Little pets for everything you do. Just play, they do the rest.")
+    text("GameFontNormal", 72, -37, WELCOME_W - 90, "Just play. Your pets do the rest.")
     for i, row in ipairs(WELCOME) do
         local y = -78 - (i - 1) * WELCOME_ROW
         local icon = body:CreateTexture(nil, "ARTWORK")

@@ -18,7 +18,7 @@ body:
     attributes:
       label: Version of Pawgress
       description: You find it in the addon list of the game.
-      placeholder: 0.43.1
+      placeholder: 1.0.0
     validations:
       required: true
   - type: dropdown

@@ -4,7 +4,7 @@
 ## Notes: Twelve little companions that level up as you travel, jump, explore, fish, gather, loot, craft and quest.
 ## Category: Companions
 ## Category-deDE: Begleiter
-## Version: 0.44.1
+## Version: 1.0.0
 ## X-License: MIT
 ## IconTexture: Interface\AddOns\Pawgress\Paw
 ## SavedVariables: PawgressDB
