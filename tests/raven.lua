@@ -82,7 +82,7 @@ local function eq(n,a,b) near(n.." ["..tostring(a).."]",a==b and 1 or 0,1,0) end
 local w,c,C=PawgressWindow,PawgressCompanion,SlashCmdList.PAWGRESS local DAY="2026-12-31" local od=date date=function(f) if f=="%Y-%m-%d" then return DAY end return od(f) end
 local ZONE="Elwynn" GetRealZoneText=function() return ZONE end local r=math.random local function never(f) math.random=function(...) if ... then return r(...) end return .999999 end f() math.random=r end
 local R=P.raven local function visit(a,z,sec,o) AREA=a ZONE=z or ZONE never(function() go(sec or 1,o or {speed=7}) end) end
-R.visited=nil R.total=0 R.skills={} visit("Goldshire") near("first place",R.total,1,0) near("bar",1-math.exp(R.miss),1/3,1e-9) eq("raven comes out",c.name.txt:find("Raven")~=nil,true) visit("Goldshire",nil,9) near("standing there adds nothing",R.total,1,0) eq("back to the boar",c.name.txt:find("Boar")~=nil,true)
+R.visited={day="2020-01-01",places={},zones={},zoneCount=0} R.total=0 R.skills={} visit("Goldshire") near("first place",R.total,1,0) near("bar",1-math.exp(R.miss),1/3,1e-9) eq("raven comes out",c.name.txt:find("Raven")~=nil,true) visit("Goldshire",nil,9) near("standing there adds nothing",R.total,1,0) eq("back to the boar",c.name.txt:find("Boar")~=nil,true)
 visit("Fargodeep Mine") near("second",R.total,2,0) visit("Goldshire") near("not twice a day",R.total,2,0) visit("") near("no name",R.total,2,0) AREA=nil visit(nil) near("hidden name",R.total,2,0)
 local cargo,home=P.gryphon.cargo,P.owl.homework visit("Sentinel Hill","Westfall") near("third",R.total,3,0) eq("no cargo or homework",P.gryphon.cargo==cargo and P.owl.homework==home,true) near("zones",R.visited.zoneCount,2,0)
 -- flight: counts, gryphon stays out
@@ -90,7 +90,7 @@ UnitOnTaxi=function() return true end visit("Moonbrook","Westfall",1,{speed=30})
 -- kept over a reload, new day
 ns.LoadDB() P=ns.db.pets R=P.raven visit("Goldshire") near("still known after reload",R.total,4,0) DAY="2027-01-01" visit("Goldshire",nil,.2) near("new day",R.total,5,0) near("zones start over",R.visited.zoneCount,1,0)
 -- skills
-set("raven",60,{plumage=5,world=5}) R.visited=nil visit("A1","Z1") near("one zone",ns.Luck("raven"),.15+.06,1e-6) for i=2,5 do visit("A"..i,"Z"..i) end near("cap 4",ns.Luck("raven"),.15+.24,1e-6) set("raven",60,{plumage=5,world=5,atlas=2}) visit("A6","Z6") near("atlas",ns.Luck("raven"),.15+.36,1e-6)
+set("raven",60,{plumage=5,world=5}) R.visited={day="2020-01-01",places={},zones={},zoneCount=0} visit("A1","Z1") near("one zone",ns.Luck("raven"),.15+.06,1e-6) for i=2,5 do visit("A"..i,"Z"..i) end near("cap 4",ns.Luck("raven"),.15+.24,1e-6) set("raven",60,{plumage=5,world=5,atlas=2}) visit("A6","Z6") near("atlas",ns.Luck("raven"),.15+.36,1e-6)
 set("raven",60,{far=5}) never(function() go(60,{speed=7}) end) local f=ns.Luck("raven") near("far and wide",f,.25*math.min(1,(60*7+7)/800),.01) never(function() go(120,{speed=7}) end) near("full",ns.Luck("raven"),.25,1e-6) visit("B1") near("starts over",ns.Luck("raven"),.25*7/800,.003) near("mole keeps its own",(function() set("mole",60,{crew=3}) return ns.Luck("mole") end)(),.24,.001)
 set("raven",60,{wings=5}) for i=1,6 do visit("C"..i) end near("streak",ns.Luck("raven"),.25,1e-6) clock=clock+301 near("streak over",ns.Luck("raven"),0,1e-6)
 set("raven",60,{errand=3}) near("no owl yet",ns.Luck("raven"),0,1e-6) QUEST=1 ns.Streak("owl",1) near("owl post",ns.Luck("raven"),.24,1e-6)

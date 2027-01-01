@@ -70,6 +70,7 @@ local SECTIONS = {
       ("+%d%% luck for %d seconds, at most once every %d minutes for each pet. To name a pet, open its skill tree and click its name."):format(ns.HAPPY_LUCK * 100, ns.HAPPY_SECS, ns.HAPPY_AGAIN / 60) .. "\n\n" ..
       "|cffffd100/paw|r  open this window\n" ..
       "|cffffd100/paw info|r  open this page\n" ..
+      "|cffffd100/paw welcome|r  show the welcome window again\n" ..
       "|cffffd100/paw diary|r  open the diary\n" ..
       "|cffffd100/paw feed|r  feed a treat to the pet that is out\n" ..
       "|cffffd100/paw name Fluffy|r  name the pet that is out, without a name to undo it\n" ..
@@ -81,6 +82,81 @@ local SECTIONS = {
       "|cffffd100/paw reset|r  reset its position and size\n" ..
       "|cffffd100/paw sound|r  turn sounds on or off" },
 }
+
+-- The welcome window, shown once to new players.
+local WELCOME = {
+    { "Interface\\Icons\\Ability_Hunter_Pet_Boar", "They level up from what you do",
+      "Twelve pets each watch one thing, such as walking, looting, fishing or jumping. Every time, there is a small chance for a level." },
+    { "Interface\\AddOns\\Pawgress\\Heart", "One of them keeps you company",
+      "Click it to pet it and drag it where you like. The others drop by when it's their turn." },
+    { "Interface\\Icons\\INV_Misc_Book_09", "Teach them skills",
+      "Every second level gives a skill point. Click a pet in the overview to open its skill tree." },
+    { "Interface\\AddOns\\Pawgress\\Paw", "Find them any time",
+      "Click the paw at the minimap, right-click your companion or type |cffffd100/paw|r." },
+}
+local WELCOME_W, WELCOME_ROW = 440, 64
+local welcome
+
+local function createWelcome()
+    local w = CreateFrame("Frame", "PawgressWelcome", UIParent, "ButtonFrameTemplate")
+    welcome = w
+    w:Hide()
+    w:SetSize(WELCOME_W, 64 + 14 + WELCOME_ROW * #WELCOME + 42)
+    w:SetPoint("CENTER", 0, 60)
+    w:SetFrameStrata("HIGH")
+    w:SetToplevel(true)
+    w:SetClampedToScreen(true)
+    w:SetMovable(true)
+    w:EnableMouse(true)
+    w:RegisterForDrag("LeftButton")
+    w:SetScript("OnDragStart", w.StartMoving)
+    w:SetScript("OnDragStop", w.StopMovingOrSizing)
+    tinsert(UISpecialFrames, "PawgressWelcome") -- Escape closes it
+    ButtonFrameTemplate_HideButtonBar(w)
+    w:SetTitle("Welcome to Pawgress")
+    if w.SetPortraitToAsset then w:SetPortraitToAsset("Interface\\AddOns\\Pawgress\\Paw") end
+
+    local body = CreateFrame("Frame", nil, w) -- above the template's own pictures
+    body:SetAllPoints()
+    body:SetFrameLevel(w:GetFrameLevel() + 5)
+    local function text(font, x, y, width, words)
+        local t = body:CreateFontString(nil, "ARTWORK", font)
+        t:SetPoint("TOPLEFT", x, y)
+        t:SetWidth(width)
+        t:SetJustifyH("LEFT")
+        t:SetSpacing(2)
+        t:SetText(words)
+    end
+    text("GameFontNormal", 72, -37, WELCOME_W - 90, "Little pets for everything you do. Just play, they do the rest.")
+    for i, row in ipairs(WELCOME) do
+        local y = -78 - (i - 1) * WELCOME_ROW
+        local icon = body:CreateTexture(nil, "ARTWORK")
+        icon:SetSize(40, 40)
+        icon:SetPoint("TOPLEFT", 20, y)
+        icon:SetTexture(row[1])
+        text("GameFontNormal", 74, y, WELCOME_W - 98, row[2])
+        text("GameFontHighlightSmall", 74, y - 17, WELCOME_W - 98, row[3])
+    end
+
+    local function button(x, words, tab)
+        local b = CreateFrame("Button", nil, body, "UIPanelButtonTemplate")
+        b:SetSize(150, 26)
+        b:SetPoint("BOTTOM", x, 14)
+        b:SetText(words)
+        b:SetScript("OnClick", function()
+            w:Hide()
+            ns.OpenTab(tab)
+        end)
+        return b
+    end
+    w.pets = button(-82, "Show my pets", 1)
+    w.more = button(82, "How it works", 4)
+end
+
+function ns.ShowWelcome()
+    if not welcome then createWelcome() end
+    welcome:Show()
+end
 
 function ns.CreateInfo(parent, comma)
     local scroll = CreateFrame("ScrollFrame", "PawgressInfoScroll", parent, "UIPanelScrollFrameTemplate")

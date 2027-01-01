@@ -99,12 +99,17 @@ local function onCraft(data)
 end
 
 -- The Raven: every place counts once a day, for all characters together. On a
--- flight it counts too, but the Gryphon stays out.
+-- flight it counts too, but the Gryphon stays out. Where a new player starts is
+-- not a discovery: it is noted without a roll. The name may still change right after the login.
+local SETTLE = 5 -- seconds
+local settled
+
 function ns.TrackPlace()
     local place = ns.Read(GetMinimapZoneText)
     if type(place) ~= "string" or place == "" then return end
     local pet, today = ns.db.pets.raven, date("%Y-%m-%d")
     local visited = pet.visited
+    if not visited and pet.total == 0 then settled = GetTime() + SETTLE end
     if not visited or visited.day ~= today then
         visited = { day = today, places = {}, zones = {}, zoneCount = 0 }
         pet.visited = visited
@@ -116,6 +121,8 @@ function ns.TrackPlace()
         visited.zones[zone] = true
         visited.zoneCount = visited.zoneCount + 1
     end
+    if settled and GetTime() < settled then return end
+    settled = nil
     ns.AddRolls("raven", 1)
     ns.Streak("raven", 1)
     ns.StartOver("raven")

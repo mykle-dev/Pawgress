@@ -58,6 +58,7 @@ Click the paw at the minimap or type `/paw` to meet your pets. All characters on
 |---|---|
 | `/paw` | Open the window with all pets |
 | `/paw info` | How everything works |
+| `/paw welcome` | Show the welcome window again |
 | `/paw diary` | Open the diary |
 | `/paw milestones` | Open the milestones |
 | `/paw options` | Open the options |

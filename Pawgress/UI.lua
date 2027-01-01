@@ -821,6 +821,11 @@ local function createStat(w, width, icon, label, help, onClick)
     return b
 end
 
+function ns.OpenTab(id)
+    window:Show()
+    selectTab(id)
+end
+
 local function createWindow()
     local w = CreateFrame("Frame", "PawgressWindow", UIParent, "ButtonFrameTemplate")
     window = w
@@ -1256,6 +1261,8 @@ local function command(message)
     elseif cmd == "info" then
         window:Show()
         selectTab(4)
+    elseif cmd == "welcome" then
+        ns.ShowWelcome()
     elseif cmd == "milestones" then
         window:Show()
         selectTab(3)
@@ -1426,6 +1433,7 @@ function ns.InitUI()
     showPet(traveler)
     if not ns.db.welcomed then
         ns.db.welcomed = true
+        ns.ShowWelcome()
         say("your pets level up from what you do. Click the paw at the minimap to see them, or type |cffffd100/paw info|r to see how it works.")
     end
     SLASH_PAWGRESS1 = "/paw"
